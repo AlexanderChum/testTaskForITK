@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: AlexanderChum
+      changes:
+        - createTable:
+            tableName: walletdb
+            remarks: "Кошельки пользователей"
+            columns:
+              - column:
+                  name: wallet_id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                  remarks: "Идентификатор кошелька (UUID)"
+              - column:
+                  name: amount
+                  type: BIGINT
+                  defaultValue: 0
+                  constraints:
+                    nullable: false
+                  remarks: "Текущая сумма в целых числах"
